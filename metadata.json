@@ -1,0 +1,6 @@
+{
+  "name": "LUMINA — Grand Luxury Interactive Christmas Experience",
+  "description": "A luxury 3D interactive Christmas tree and memory installation controlled by real-time webcam hand gestures.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

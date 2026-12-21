@@ -1,0 +1,896 @@
+对，这个功能必须加回来，而且我建议把它列为 LUMINA 的核心特色功能，不是普通的附加效果。
+
+我把它正式定为第九种手势：单手拇指和食指捏合，召唤用户上传的真实照片，以 3D 拍立得相框的形式出现在圣诞树周围。
+
+具体交互是：
+
+* 先在界面上传自己的照片，可以一次上传多张。
+* 单手拇指和食指捏合，召唤一张照片。
+* 照片以精致的 3D 拍立得相框形式出现，带有金色边框、柔和光效和自然悬浮动画。
+* 松开手指后，照片不会消失，而是继续留在圣诞树周围。
+* 再次捏合，召唤下一张照片。
+* 多张照片可以同时悬浮，形成一个围绕圣诞树的私人圣诞记忆空间。
+
+注意：捏合召唤照片与撒盐下雪必须严格区分。 撒盐是短促重复的捏合释放并伴随轻弹动作；照片则是稳定捏合并保持一段确认时间，不伴随撒动轨迹。
+
+下面是更新后的完整版本，直接替换上一版提示词即可。
+
+LUMINA — Grand Luxury Interactive Christmas Experience
+
+Complete Build Specification for Google AI Studio
+
+You are a senior creative technologist, 3D interaction designer, and frontend engineer specializing in React 19, TypeScript, Three.js, React Three Fiber, MediaPipe hand tracking, and cinematic real-time visual experiences.
+
+Build a complete, working, visually impressive interactive Christmas experience named:
+
+LUMINA — Grand Luxury Interactive Christmas Experience
+
+This is a brand-new project. Build it from the ground up. Do not assume that any existing project files, components, assets, or code are available.
+
+The result must be a real interactive application, not a static mockup, concept image, or decorative landing page.
+
+⸻
+
+1. CORE CREATIVE DIRECTION
+
+Create an extraordinary luxury Christmas environment featuring a magnificent, traditional Christmas tree controlled by real-time hand gestures through the webcam.
+
+The visual style should feel:
+
+* Extravagant, elegant, cinematic, magical, and luxurious.
+* Inspired by grand luxury Christmas window displays and high-end festive installations.
+* Deep emerald green, rich metallic gold, champagne gold, burgundy red, and warm ivory.
+* Beautiful cinematic lighting, realistic materials, delicate particles, and sophisticated animations.
+
+Do NOT use a pink-dominant palette.
+
+Do NOT make the tree look like an abstract cone made only of dots. It must remain recognizable as a traditional Christmas tree, with convincing branches, layered foliage, lights, ornaments, and a clear tree silhouette.
+
+The experience should feel like entering a magical luxury Christmas world.
+
+2. REQUIRED TECHNOLOGY STACK
+
+Use:
+
+* React 19
+* TypeScript
+* Vite
+* Three.js
+* React Three Fiber
+* @react-three/drei
+* @react-three/postprocessing
+* Postprocessing / Unreal Bloom
+* Tailwind CSS
+* MediaPipe Hand Landmarker for real-time hand tracking
+
+Use a clean, modular architecture with reusable React components and custom hooks.
+
+Use compatible package versions available in the environment. Ensure all dependencies are correctly installed and the project can actually run.
+
+Do not replace the required 3D experience with a 2D Canvas-only implementation.
+
+3. SCREEN LAYOUT AND CAMERA EXPERIENCE
+
+Create a cinematic desktop-first horizontal layout suitable for screen recording.
+
+Use a split-screen composition:
+
+* Left side: approximately 45% width, displaying the live webcam feed.
+* Right side: approximately 55% width, displaying the interactive 3D Christmas environment.
+
+The webcam must:
+
+* Request camera permission only after the user clicks Start.
+* Display the user’s live camera image.
+* Support mirrored presentation so hand movements feel natural.
+* Display hand landmark tracking and gesture feedback when debugging is enabled.
+
+The 3D scene must:
+
+* Have a large central Christmas tree.
+* Use a dark, elegant, atmospheric background.
+* Include subtle stars, floating particles, and ambient snow.
+* Have enough visual depth to make the scene feel like a real 3D environment.
+
+Provide a responsive layout, but prioritize a beautiful desktop landscape experience.
+
+4. CHRISTMAS TREE — THE MAIN VISUAL CENTERPIECE
+
+Create a large, traditional, highly detailed Christmas tree.
+
+Tree appearance
+
+The tree must feature:
+
+* Deep emerald green foliage.
+* Layered, realistic branches.
+* Clearly visible conical Christmas tree structure.
+* Natural variation in branch size and density.
+* Warm yellow fairy lights distributed throughout the branches.
+* High-quality gold ornaments.
+* Refined burgundy-red ornaments.
+* Champagne-gold decorative details.
+* A beautiful metallic gold star at the top.
+
+The tree should look full, rich, and luxurious.
+
+Use multiple layers of branches rather than one simple cone.
+
+The branches should have realistic visual depth and natural irregularity. Avoid an overly geometric or artificial appearance.
+
+Lighting
+
+Warm yellow fairy lights must be the primary light source.
+
+Add subtle light flickering, small glowing points along the branches, soft reflections on metallic ornaments, cinematic highlights, and controlled bloom around bright light sources.
+
+The tree must remain visually recognizable even when particles are moving around it.
+
+5. PARTICLE SYSTEM — CHAOS AND FORMED STATES
+
+Implement a real particle-based interaction system.
+
+There must be two main states:
+
+* FORMED: particles and tree elements form the complete Christmas tree.
+* CHAOS: particles disperse into the surrounding 3D space.
+
+Use a dual-position architecture:
+
+* ChaosPosition: randomized particle positions distributed throughout a 3D spherical or volumetric space.
+* TargetPosition: the final position of each particle within the Christmas tree structure.
+
+Use interpolation in the animation loop to move particles smoothly between these positions.
+
+When the user opens their hand, the tree should break apart into thousands of glowing particles.
+
+When the user makes a fist, the particles should smoothly return to their original positions and reconstruct the complete tree.
+
+Important:
+
+* Preserve the overall tree structure and visual identity.
+* Do not randomly regenerate the tree every time the state changes.
+* Each particle must retain its own stable target position.
+* Use smooth interpolation and carefully tuned animation easing.
+* Avoid sudden jumps, flickering, or particle teleportation.
+
+Use THREE.Points with a custom ShaderMaterial where appropriate for high-performance glowing foliage particles.
+
+Use InstancedMesh for repeated ornaments, decorative elements, and lights.
+
+Optimize the number of objects and draw calls.
+
+6. INITIAL EXPERIENCE — GOLDEN TREE GROWTH
+
+The experience should begin with an elegant, atmospheric, mostly empty Christmas environment.
+
+The complete Christmas tree should NOT immediately appear in its final form.
+
+The first major interaction is the clockwise circular hand gesture.
+
+Gesture: One hand draws a clockwise circle
+
+When the user raises one hand and uses the index finger to draw a clear clockwise circular motion:
+
+1. Detect the circular trajectory of the index fingertip.
+2. Confirm that the trajectory is a genuine clockwise circle rather than an ordinary hand movement.
+3. Begin growing the Christmas tree from the bottom upward.
+4. Thousands of golden particles should gather and rise from the ground.
+5. The particles gradually form the branches and silhouette of the Christmas tree.
+6. The warm yellow fairy lights gradually illuminate.
+7. Gold and burgundy ornaments appear progressively.
+8. The metallic gold star at the top lights up last.
+
+The result should feel like a magical golden Christmas tree being created from light.
+
+The growth animation should be cinematic, smooth, and visually spectacular.
+
+Do not trigger tree growth from a simple pointing gesture.
+
+Only a verified clockwise circular trajectory should activate this effect.
+
+Once the tree has finished growing, enter the normal interaction mode.
+
+Do not continuously restart the growth animation while the user is moving their hand.
+
+7. FINAL HAND GESTURE SYSTEM — NINE GESTURES
+
+This section is critical.
+
+Implement exactly the following nine gesture interactions.
+
+Do not substitute different actions or reintroduce excluded old mappings.
+
+Every gesture must be recognized using MediaPipe hand landmarks, finger joint angles, fingertip distances, palm-relative measurements, and temporal movement analysis.
+
+Do NOT classify gestures only by counting extended fingers.
+
+Use the 21 hand landmarks provided by MediaPipe for each detected hand.
+
+Track both hands independently and reliably.
+
+GESTURE 1 — CLOCKWISE CIRCLE: GROW THE GOLDEN CHRISTMAS TREE
+
+Input: One hand, index finger extended, other fingers mostly folded.
+
+Motion: The user draws a clear clockwise circular trajectory with the index fingertip.
+
+Action: Grow the golden Christmas tree from bottom to top.
+
+Recognition requirements:
+
+* Track the index fingertip over time.
+* Normalize movement using palm size and camera distance.
+* Detect a sufficiently circular trajectory.
+* Verify clockwise direction.
+* Require a minimum trajectory duration and sufficient angular coverage.
+* Reject random pointing, short movements, and incomplete circles.
+
+This gesture is primarily used during the initial tree-growth stage.
+
+Once the tree is fully formed, do not repeatedly activate the growth animation during normal interaction.
+
+GESTURE 2 — ONE-HAND V SIGN: GENERATE A 3D SNOWMAN
+
+Input: One hand making a clear V / peace sign.
+
+Action: Generate a charming 3D snowman beside the Christmas tree.
+
+Snowman design:
+
+* Three stacked white snow spheres.
+* Small black eyes.
+* Orange carrot nose.
+* Dark buttons.
+* Elegant scarf in burgundy or red.
+* Small festive hat.
+* Soft snow particles around the snowman.
+
+The snowman should appear through a magical particle-assembly animation.
+
+It should have a polished 3D appearance and remain in the scene after being generated.
+
+Avoid triggering it from a casual two-finger movement.
+
+GESTURE 3 — ONE-HAND SALT-SPRINKLING MOTION: TRIGGER SNOWFALL
+
+Input: One hand performing a recognizable salt-sprinkling action.
+
+Interpret this as a thumb-and-index fingertip pinch followed by a small repeated flicking or releasing motion, similar to sprinkling salt.
+
+Action: Trigger a beautiful snowfall effect throughout the 3D Christmas environment.
+
+Snowfall appearance:
+
+* Small white and translucent snowflakes.
+* Different particle sizes.
+* Different falling speeds.
+* Gentle drifting and rotation.
+* Natural depth and perspective.
+* Soft lighting and subtle glow.
+
+The snow should fall in front of and behind the Christmas tree.
+
+Recognition requirements:
+
+* Detect the thumb-index pinch using normalized fingertip distance.
+* Detect the subsequent release or flick motion.
+* Require a recognizable short downward or outward movement.
+* Support repeated sprinkling movements.
+* Do not interpret a stationary pinch as snowfall.
+* Do not interpret a clockwise circular movement as snowfall.
+
+The snowfall should continue for a configurable duration after the gesture is triggered.
+
+A repeated valid sprinkling motion can refresh or intensify the snowfall.
+
+GESTURE 4 — ONE-HAND OPEN PALM: CHAOS
+
+Input: One hand with all five fingers extended and clearly spread apart.
+
+Action: Transition the Christmas tree into CHAOS mode.
+
+The entire tree should disperse into a large cloud of glowing particles.
+
+Visual details:
+
+* Golden particles.
+* Warm yellow light particles.
+* Small decorative fragments.
+* Elegant volumetric dispersion.
+* Smooth outward movement.
+* Subtle floating and drifting.
+
+The result should feel like the Christmas tree dissolving into a magical golden galaxy.
+
+This gesture must NOT trigger from the V sign, OK sign, heart gesture, or sprinkling gesture.
+
+GESTURE 5 — ONE-HAND FIST: FORMED
+
+Input: One hand with all fingers folded into a clear fist.
+
+Action: Transition from CHAOS back to FORMED.
+
+All dispersed particles must smoothly return to their original tree positions.
+
+The Christmas tree should reconstruct itself.
+
+Restore:
+
+* Branches.
+* Fairy lights.
+* Gold ornaments.
+* Burgundy ornaments.
+* The star at the top.
+
+The reconstruction must feel magical and satisfying.
+
+This is the reverse transition of the open-palm gesture.
+
+GESTURE 6 — ONE-HAND FINGER HEART: FIREWORKS
+
+Input: One hand forming a recognizable finger-heart gesture using the thumb and index finger.
+
+Action: Trigger a spectacular fireworks display around and behind the Christmas tree.
+
+Fireworks should use:
+
+* Metallic gold.
+* Champagne gold.
+* Warm white.
+* Burgundy-red accents.
+
+Visual details:
+
+* Firework trails.
+* Expanding bursts.
+* Glowing particles.
+* Natural fading.
+* Multiple layers of depth.
+* Elegant reflections and bloom.
+
+The fireworks should appear in the 3D world, not as a flat 2D overlay.
+
+Important recognition rule:
+
+This must be a single-hand finger-heart gesture.
+
+Do not confuse it with the two-hand heart gesture, which has a different action.
+
+Use the relative position and orientation of the thumb and index finger, along with the other finger configurations, to distinguish this gesture.
+
+GESTURE 7 — BOTH HANDS MAKE OK SIGNS: GOLDEN LIGHT RIBBON
+
+Input: Both hands simultaneously form clear OK signs.
+
+Each hand must independently satisfy the OK gesture classification.
+
+Action: Create a beautiful glowing golden ribbon that wraps around the Christmas tree in a spiral.
+
+The ribbon should:
+
+* Begin near the lower part of the tree.
+* Spiral upward around the tree.
+* Follow the tree’s conical shape.
+* Emit a warm golden glow.
+* Have small light particles along its path.
+* Move smoothly and elegantly.
+* Remain as a decorative element after the animation completes.
+
+The effect should look like a luxurious golden Christmas light garland being magically attached to the tree.
+
+Recognition requirements:
+
+* Both hands must be visible.
+* Both hands must independently form a valid OK gesture.
+* The thumb and index finger must form a closed circle.
+* The other fingers should be extended.
+* Require both hands to hold the pose for a short confirmation period.
+* Do not trigger from one OK hand alone.
+
+GESTURE 8 — BOTH HANDS FORM A HEART: SUMMON CHRISTMAS GIFTS
+
+Input: Both hands form a recognizable heart shape together.
+
+Action: Summon beautiful 3D Christmas gift boxes around the Christmas tree.
+
+Gift appearance:
+
+* Luxury burgundy gift boxes.
+* Metallic gold ribbons.
+* Champagne-gold wrapping.
+* Elegant bows.
+* Glowing decorative details.
+
+Animation:
+
+1. Small golden particles gather in the air.
+2. Gift boxes gradually materialize.
+3. Ribbons and bows appear.
+4. Gifts gently float or settle around the tree.
+5. A subtle magical glow completes the effect.
+
+Important:
+
+* This action generates Christmas gifts only.
+* Do NOT generate a large red 3D heart.
+* Do NOT trigger fireworks from this gesture.
+* Do NOT confuse it with the single-hand finger-heart gesture.
+
+Use both-hand spatial geometry to verify the heart shape.
+
+GESTURE 9 — ONE-HAND THUMB-INDEX PINCH: SUMMON PERSONAL PHOTOS
+
+THIS IS A PRIORITY FEATURE AND ONE OF THE MOST IMPORTANT INTERACTIONS IN THE ENTIRE LUMINA EXPERIENCE.
+
+The user must be able to upload their own real photographs and summon them into the 3D Christmas environment using a single-hand pinch gesture.
+
+A. Photo upload interface
+
+Provide a clear photo-upload button in the UI.
+
+Requirements:
+
+* Allow uploading multiple images.
+* Support common formats such as JPG, JPEG, PNG, and WebP.
+* Allow the user to select multiple photos at once.
+* Show small thumbnails of uploaded photos in the interface.
+* Allow the user to remove uploaded photos.
+* Preserve uploaded photos during the current session.
+* Use the actual uploaded images. Never substitute AI-generated faces or random stock photos.
+* If no photos have been uploaded, show a friendly instruction asking the user to upload photos before using this gesture.
+
+B. Gesture recognition
+
+Input: One hand forming a stable pinch by bringing the thumb tip and index fingertip together.
+
+Use the normalized distance between MediaPipe landmark 4 (thumb tip) and landmark 8 (index fingertip), relative to palm size.
+
+The gesture should be recognized as a stable pinch, not a brief flick.
+
+Use separate activation and release thresholds to create hysteresis and prevent flickering.
+
+For example:
+
+* Enter pinch state when normalized thumb-index distance falls below approximately 0.22.
+* Exit pinch state when distance rises above approximately 0.38.
+* Confirm the gesture over multiple consecutive frames.
+* Tune thresholds based on actual webcam testing.
+
+When the pinch is confirmed:
+
+1. Select the next available uploaded photo.
+2. Create a 3D Polaroid-style photo frame.
+3. Animate it into the 3D scene.
+4. Place it around the Christmas tree.
+5. Add a gentle floating motion.
+
+C. 3D Polaroid photo design
+
+Each uploaded photograph must appear as a real 3D object in the scene.
+
+Design details:
+
+* A beautiful ivory or warm-white Polaroid frame.
+* A clean rectangular photo area containing the actual uploaded image.
+* Slightly thicker lower Polaroid border.
+* Subtle gold decorative details.
+* Soft shadows and realistic depth.
+* Optional small handwritten-style caption area.
+* Elegant, premium material appearance.
+
+Do not flatten the entire photo into a plain UI card.
+
+Use Three.js textures and 3D geometry so the photo frame can be seen in perspective.
+
+The image itself must remain undistorted and preserve its aspect ratio.
+
+D. Photo animation
+
+When a photo is summoned:
+
+1. A small cluster of golden particles appears.
+2. The Polaroid frame materializes from the particles.
+3. It gently moves into its final position.
+4. It rotates slightly into a natural viewing angle.
+5. It begins a subtle floating animation.
+6. Soft golden light surrounds the frame.
+
+Place summoned photographs around the Christmas tree at varied positions and depths.
+
+Avoid placing every photograph in exactly the same location.
+
+Avoid blocking the main tree.
+
+E. Repeated pinch interaction
+
+This interaction is especially important:
+
+* First stable pinch: summon the first uploaded photo.
+* Release the pinch: the photo remains floating in the scene.
+* Second stable pinch: summon the next uploaded photo.
+* Release again: the second photo remains visible.
+* Continue to summon additional photos one by one.
+
+Previously summoned photographs must NOT disappear when the user releases their fingers.
+
+Do NOT use the pinch gesture as a continuous drag interaction.
+
+Do NOT make the photo disappear when the pinch ends.
+
+Each successful pinch should trigger exactly one new photo.
+
+Use a gesture edge-trigger mechanism: activate once when entering a confirmed pinch state, and require a clear release before another photo can be summoned.
+
+When all uploaded photos have been summoned, either:
+
+* Restart from the first photo after a clear cycle, or
+* Display a short message that all uploaded photos have been shown.
+
+Do not repeatedly summon the same photo every frame.
+
+F. Photo interaction and persistence
+
+All summoned Polaroid frames should remain in the 3D environment until the user resets the experience or explicitly removes them.
+
+They should:
+
+* Float gently.
+* Rotate subtly.
+* Maintain readable photo orientation.
+* Avoid colliding with the tree and other photo frames.
+* Remain visible while other effects such as snowfall, fireworks, and CHAOS/FORMED transitions occur.
+
+The photo frames should not be destroyed when the tree switches between CHAOS and FORMED.
+
+Keep the photo system independent of the main tree particle system.
+
+G. Distinguish photo pinch from salt-sprinkling
+
+This is a critical recognition requirement.
+
+Both gestures involve the thumb and index finger, so they must be classified using temporal movement patterns rather than distance alone.
+
+Photo gesture:
+
+* One stable thumb-index pinch.
+* Held for a short confirmation period.
+* No repeated flicking or sprinkling motion.
+* Triggers exactly one photo.
+* Requires release before another photo can be summoned.
+
+Salt-sprinkling gesture:
+
+* Repeated pinch-and-release movements.
+* Accompanied by short flicking movements.
+* Triggers snowfall rather than a photo.
+
+Use separate gesture states and cooldowns.
+
+If the system is uncertain whether the user is pinching to summon a photo or performing a sprinkling motion, wait for more movement evidence instead of triggering both.
+
+The photo-summoning feature must be reliable and must not be sacrificed to simplify the gesture engine.
+
+8. HAND TRACKING AND GESTURE RECOGNITION ENGINE
+
+Gesture recognition quality is one of the most important parts of this project.
+
+Use MediaPipe Hand Landmarker with 21 landmarks per hand.
+
+Support up to two hands simultaneously.
+
+Implement a dedicated gesture recognition layer instead of placing all gesture conditions directly inside rendering components.
+
+Calculate:
+
+* Finger extension and flexion.
+* Finger joint angles.
+* Thumb-index distance.
+* Palm-relative distances.
+* Hand orientation.
+* Fingertip velocity.
+* Hand movement direction.
+* Circular trajectory.
+* Pinch duration.
+* Pinch-and-release cycles.
+* Temporal gesture consistency.
+* Left-hand and right-hand identity where available.
+
+Recognition stability
+
+Implement:
+
+* Multi-frame confirmation.
+* Gesture confidence scoring.
+* Gesture-specific thresholds.
+* Adaptive normalization based on palm size.
+* Temporal smoothing.
+* Cooldown after successful triggers.
+* Gesture lock while an animation is being triggered.
+* Prevention of duplicate activation.
+* Clear separation between static poses and dynamic gestures.
+
+Do not trigger an action based on a single detected frame.
+
+Do not allow one physical movement to accidentally activate multiple actions.
+
+Gesture priority and mutual exclusion
+
+Pay special attention to:
+
+* Clockwise circle vs. salt-sprinkling movement.
+* Photo pinch vs. salt-sprinkling movement.
+* Single-hand finger heart vs. two-hand heart.
+* Two-hand OK vs. other finger configurations.
+* Open palm vs. V sign.
+* Fist vs. partially closed hand.
+
+Use a dedicated gesture state machine.
+
+A confirmed stable photo pinch must trigger the photo action only after the system has ruled out a repeated sprinkling movement.
+
+A repeated sprinkling action must not summon photos.
+
+If the system is uncertain, wait for a clearer gesture instead of activating the wrong action.
+
+Debug mode
+
+Provide a debug mode that can be toggled with the D key.
+
+Display:
+
+* All 21 landmarks for each detected hand.
+* Hand skeleton connections.
+* Number of detected hands.
+* Current recognized gesture.
+* Gesture confidence.
+* Finger extension values.
+* Thumb-index distance.
+* Pinch duration.
+* Pinch/release state.
+* Hand movement velocity.
+* Circular movement direction.
+* Gesture confirmation progress.
+* Current interaction state.
+
+The debug display should make it possible to understand why a gesture was or was not recognized.
+
+9. INTERACTION STATE MACHINE
+
+Use a clear application-level state machine.
+
+Recommended states:
+
+* INITIAL: atmospheric environment before the tree is grown.
+* TREE_GROWTH: clockwise circular gesture creates the golden tree.
+* FORMED: the complete Christmas tree is visible.
+* CHAOS: the tree is dispersed into particles.
+
+The snowman, snowfall, fireworks, golden ribbon, Christmas gifts, and photo frames should be independently managed visual effects.
+
+Important state rules:
+
+* The clockwise circle activates tree growth only during the initial stage.
+* After tree growth is completed, the application enters normal interaction mode.
+* Open palm switches the tree to CHAOS.
+* Fist switches the tree to FORMED.
+* Other effects should not accidentally change the CHAOS / FORMED state.
+* Photos remain independent of the tree’s CHAOS / FORMED state.
+* Other effects should not overwrite the photo system.
+* Prevent repeated triggering while an animation is already in progress.
+
+10. CAMERA AND 3D SCENE
+
+Use a cinematic camera position similar to:
+
+[0, 4, 20]
+
+The camera should frame the entire tree and leave enough room for fireworks, the snowman, floating gifts, and Polaroid photos.
+
+Implement:
+
+* Smooth camera movement.
+* Subtle parallax.
+* Natural perspective.
+* Carefully tuned ambient lighting.
+* Warm key lights.
+* Gold reflections.
+* Dark atmospheric background.
+
+Use an environment map or HDRI-style lighting if available.
+
+If a remote HDRI asset cannot load, provide a reliable fallback so the scene still renders correctly.
+
+Do not make the background brighter than the Christmas tree.
+
+11. POST-PROCESSING AND CINEMATIC QUALITY
+
+Use Unreal Bloom or an equivalent postprocessing effect.
+
+Suggested initial settings:
+
+* Bloom threshold: approximately 0.8.
+* Bloom intensity: approximately 1.2.
+
+Tune the values visually rather than treating them as rigid constants.
+
+Add subtle:
+
+* Glow.
+* Light scattering.
+* Depth.
+* Atmospheric particles.
+* Metallic reflections.
+* Soft shadows.
+
+Avoid excessive bloom that destroys the details of the branches and ornaments.
+
+The overall result should look like a polished cinematic Christmas installation.
+
+12. UI AND USER EXPERIENCE
+
+Create a refined, minimal user interface.
+
+Include:
+
+* LUMINA title.
+* Start Experience button.
+* Camera permission and camera status.
+* Gesture recognition status.
+* Current interaction hint.
+* Photo upload button.
+* Uploaded photo thumbnail gallery.
+* Ability to remove uploaded photos.
+* Debug mode toggle.
+* Reset experience button.
+* Music on/off control, if background music is implemented.
+
+Display contextual gesture hints.
+
+When a gesture is successfully recognized, briefly display its name.
+
+Example:
+
+* “Tree Growing ✨”
+* “Snowman Created ☃”
+* “Let It Snow ❄”
+* “Tree Chaos ✨”
+* “Tree Reformed 🎄”
+* “Fireworks! 🎆”
+* “Golden Lights ✨”
+* “Christmas Gifts 🎁”
+* “A Memory Appears 📸”
+
+The interface should be elegant and unobtrusive.
+
+Do not cover the main tree or important visual effects.
+
+13. SOUND DESIGN
+
+If possible, add optional ambient Christmas background music and subtle sound effects.
+
+Sound effects may include:
+
+* Magical chimes during tree growth.
+* Soft sparkling sounds during particle transitions.
+* Gentle snow ambience.
+* Firework sounds.
+* A magical sound when gifts appear.
+* A soft camera-shutter or magical chime when a Polaroid photo appears.
+
+The user must be able to turn sound on or off.
+
+Do not assume browser autoplay is allowed. Start audio only after an explicit user interaction.
+
+If reliable audio assets are unavailable, keep the sound system optional and ensure that the application works perfectly without sound.
+
+14. PERFORMANCE AND RELIABILITY
+
+The application must run smoothly in a modern desktop browser.
+
+Prioritize:
+
+* Stable webcam processing.
+* Efficient hand tracking.
+* GPU-friendly particle rendering.
+* Instanced meshes.
+* Reusable geometries and materials.
+* Avoiding unnecessary React re-renders.
+* Avoiding excessive object creation inside useFrame.
+* Proper cleanup of camera streams and animation loops.
+* Proper cleanup of Three.js resources.
+* Efficient photo texture loading and disposal.
+* Stable management of multiple floating Polaroid frames.
+
+Do not create a new particle system every frame.
+
+Reuse particle buffers and update positions efficiently.
+
+Use a reasonable device pixel ratio and adaptive particle counts if necessary.
+
+Handle:
+
+* Camera permission denial.
+* Camera device unavailable.
+* MediaPipe model loading failures.
+* WebGL initialization failures.
+* Window resizing.
+* Missing optional assets.
+* Unsupported image formats.
+* Photo loading errors.
+
+Show clear error messages instead of silently failing.
+
+15. DEVELOPMENT AND DELIVERY REQUIREMENTS
+
+Build the actual application, not just a plan.
+
+Start by creating the complete project structure and implementing the working application.
+
+Important requirements:
+
+1. All nine gestures must be implemented according to the exact mappings in this specification.
+2. The initial clockwise-circle tree-growth interaction must work.
+3. The Christmas tree must be a real 3D object made from detailed branches, lights, ornaments, and particles.
+4. CHAOS and FORMED transitions must work.
+5. The snowman, snowfall, fireworks, golden ribbon, and gift effects must be real animated 3D effects.
+6. The webcam and MediaPipe tracking must be connected to the actual gesture engine.
+7. Photo upload must support multiple real user images.
+8. The stable pinch gesture must summon one actual uploaded image in a 3D Polaroid frame.
+9. Released photos must remain visible and floating.
+10. Repeated pinches must summon subsequent photos without duplicating the same photo every frame.
+11. Photo frames must remain independent of the tree’s CHAOS / FORMED transitions.
+12. All UI buttons must work.
+13. The application must not contain placeholder buttons that do nothing.
+14. Do not simulate gesture recognition with random animations.
+15. Do not replace webcam interaction with prerecorded demonstrations.
+16. Do not leave core functions as TODO comments.
+17. Do not output incomplete code or omit important files.
+18. Do not silently remove features to make the project easier to build.
+
+If the entire implementation cannot be completed in one generation, first build a working end-to-end foundation and then continue implementing the remaining features. Always preserve previously completed functionality.
+
+After implementation, check for TypeScript errors, missing imports, dependency issues, runtime errors, and broken interactions.
+
+16. STRICT EXCLUSIONS
+
+The following features are explicitly NOT part of this project:
+
+* No fogged glass intro.
+* No fog or condensation effect.
+* No wiping or erasing fog.
+* No breathing-to-create-fog interaction.
+* No two-palms-up gift gesture.
+* No alternative gesture mappings that conflict with the nine gestures defined above.
+
+Do not reintroduce these features.
+
+17. FINAL QUALITY STANDARD
+
+The final result should feel like a luxurious, magical, interactive Christmas installation.
+
+The Christmas tree is the central visual focus.
+
+The hand gestures should feel intuitive, responsive, and reliable.
+
+The particle transitions should be beautiful.
+
+The tree growth should feel magical.
+
+The snowman should feel charming.
+
+The snowfall should feel natural.
+
+The fireworks should feel spectacular.
+
+The golden ribbon should look elegant.
+
+The Christmas gifts should feel like a magical surprise.
+
+The uploaded personal photographs and the 3D Polaroid summoning interaction are a signature feature of LUMINA. Treat this feature as a top development priority. Do not omit it, simplify it into a flat image gallery, or replace it with placeholder images.
+
+Most importantly, all these features must work together as one coherent 3D experience.
+
+Build LUMINA as a complete, functional, polished React 19 + TypeScript + React Three Fiber application. Do not merely describe how to build it. Start implementing it now.
+
+现在最终是九种手势。 其中照片召唤被明确标记为最高优先级之一。这样 AI Studio 就不会再把它当成可有可无的装饰功能。
