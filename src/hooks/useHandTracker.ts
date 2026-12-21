@@ -263,12 +263,12 @@ export function useHandTracker({
     setCameraStatus('loading_model');
 
     try {
-      const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
+      const vision = await FilesetResolver.forVisionTasks(`${import.meta.env.BASE_URL}mediapipe/wasm`);
       let landmarker: HandLandmarker;
       try {
         landmarker = await HandLandmarker.createFromOptions(vision, {
           baseOptions: {
-            modelAssetPath: '/mediapipe/hand_landmarker.task',
+            modelAssetPath: `${import.meta.env.BASE_URL}mediapipe/hand_landmarker.task`,
             delegate: 'GPU',
           },
           runningMode: 'VIDEO',
@@ -280,7 +280,7 @@ export function useHandTracker({
       } catch {
         landmarker = await HandLandmarker.createFromOptions(vision, {
           baseOptions: {
-            modelAssetPath: '/mediapipe/hand_landmarker.task',
+            modelAssetPath: `${import.meta.env.BASE_URL}mediapipe/hand_landmarker.task`,
             delegate: 'CPU',
           },
           runningMode: 'VIDEO',
